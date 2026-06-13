@@ -78,6 +78,7 @@ const Niftytrendfinder = async () => {
       trendName = "Holiday";
     }
     if (trendName && trendName != "") {
+      console.log("trendName",trendName)
       const savetrend = await Tradinginsights.findOneAndUpdate(
         {
           types: "options",
@@ -87,12 +88,14 @@ const Niftytrendfinder = async () => {
             types: "options",
             trend: trendName,
           },
+        },{
+          upsert: true,
+          new : true
         },
-        { new: true },
       );
 
       if (savetrend) {
-        return trendName;
+        
       } else {
         console.log("Trend not updated in DB");
         sendTelegramMessage("Trend not updated in DB");
